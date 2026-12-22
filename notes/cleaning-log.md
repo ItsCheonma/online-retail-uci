@@ -1,6 +1,8 @@
-# Cleaning Log - Sheet 2009-2010
+# Cleaning Log
 
 Source: Online Retail II (UCI), sheet 2009-2010. Raw rows: 525,461.
+
+## Sheet 2009-2010
 
 | Step | Action | Rows removed | Rows left | Reason |
 |------|--------|--------------|-----------|--------|
@@ -12,13 +14,26 @@ Source: Online Retail II (UCI), sheet 2009-2010. Raw rows: 525,461.
 | 6 | Remove exact duplicate rows | 6,835 | 504,730 | Duplicate records (all columns identical) |
 | 7 | Add Revenue column (Quantity x Price) | 0 | 504,730 | Needed for revenue analysis |
 | 8 | Rename columns | 0 | 504,730 | Consistent, readable column names |
+| 9 | Keep InvoiceDate before 2010-12-01 | 21,696 | 483,034 | Avoid overlap with sheet 2010-2011 |
 
-## Summary
+- Rows removed: 42,427 (8.1% of raw data).
+- Rows left: 483,034.
 
-- Rows removed: 20,731 (3.9% of raw data).
-- Rows left: 504,730.
+## Sheet 2010-2011
+
+Same cleaning steps as sheet 2009-2010 (steps 1-8).
+
+- Raw rows: 541,910.
+- Rows removed: 17,031. Rows left: 524,879.
+
+## Append and Merge
+
+- Appended both sheets: 483,034 + 524,879 = 1,007,913 rows.
+- Added Region column using a self-made Country lookup table (tbl_region), Left Outer join.
+- Row count after merge: 1,007,913 (unchanged). No blank Region.
+- Loaded as connection only and added to the Data Model.
 
 ## Findings
 
-- Rows with missing Customer ID: 103,814 (20.6% of rows, 14.3% of total revenue), mostly from the UK. These rows are kept because guest or unregistered purchases are still real sales. They will be excluded only from customer-level analysis.
+- Rows with missing Customer ID (sheet 2009-2010): 96,302 (19.9% of rows, 13.7% of total revenue), mostly from the UK. These rows are kept because guest or unregistered purchases are still real sales. They will be excluded only from customer-level analysis.
 - Non-product StockCodes (POST, D, M, BANK CHARGES, etc.): not yet handled.
