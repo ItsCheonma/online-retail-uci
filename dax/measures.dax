@@ -1,3 +1,3 @@
 Num Invoice := DISTINCTCOUNT(retail_all[Invoice])
-Total Revenue := SUM(retail_all[Revenue])
+Gross Revenue := SUM(retail_all[Revenue])
 AOV := DIVIDE([Total Revenue], [Num Invoice])
