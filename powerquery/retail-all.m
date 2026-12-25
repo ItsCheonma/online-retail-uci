@@ -1,5 +1,5 @@
 let
-    Source = Table.Combine({retail_2009, reail_2010}),
+    Source = Table.Combine({retail_2009, retail_2010}),
     #"Merged Queries" = Table.NestedJoin(Source, {"Country"}, tbl_region, {"Country"}, "tbl_region", JoinKind.LeftOuter),
     #"Expanded tbl_region" = Table.ExpandTableColumn(#"Merged Queries", "tbl_region", {"Region"}, {"Region"}),
     #"Trimmed Text" = Table.TransformColumns(#"Expanded tbl_region",{{"Description", Text.Trim, type text}}),
