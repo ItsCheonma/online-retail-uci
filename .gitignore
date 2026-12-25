@@ -1,5 +1,6 @@
 # Raw dataset (too large for GitHub)
 *.csv
+*.xlsx
 online_retail_II.xlsx
 
 # Excel temp files
